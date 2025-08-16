@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI News Summarizer</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h1 class="mb-4">AI News Summarizer</h1>
+    <form method="POST">
+        <div class="form-group">
+            <label for="category">Select News Category:</label>
+            <select class="form-control" id="category" name="category">
+                {% for category in categories %}
+                <option value="{{ category }}" {% if category == selected %}selected{% endif %}>{{ category }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary">Fetch News</button>
+    </form>
+    <hr>
+    <h2 class="mt-4 mb-3">Summarized Articles</h2>
+    {% if articles %}
+        {% for article in articles %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">{{ article['title'] }}</h5>
+                    <p class="card-text"><strong>Summary:</strong> {{ article['summary'] }}</p>
+                    <a href="{{ article['url'] }}" target="_blank" class="btn btn-sm btn-info">Read Full Article</a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p>No articles found for this category.</p>
+    {% endif %}
+</div>
+</body>
+</html>
